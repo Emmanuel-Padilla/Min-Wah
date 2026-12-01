@@ -3,11 +3,11 @@ import { useI18n } from "../i18n/I18nContext";
 import { usePageMeta } from "../seo/usePageMeta";
 import { JsonLd } from "../seo/JsonLd";
 import { PageHero } from "../components/PageHero";
-import { PendingPanel } from "../components/PendingPanel";
+import { DigitalMenu } from "../components/DigitalMenu";
 import { Reveal } from "../components/Reveal";
 import { Section, SectionHead } from "../components/Section";
 import { Btn } from "../components/Button";
-import { FlameIcon, BookIcon } from "../components/icons";
+import { FlameIcon } from "../components/icons";
 import type { TranslationKey } from "../i18n/translations";
 
 const categories: { title: TranslationKey; desc: TranslationKey }[] = [
@@ -74,14 +74,13 @@ export default function MenuPage() {
           ))}
         </Reveal>
 
+      </Section>
+
+      <Section id="menu-digital" tone="base">
+        <SectionHead eyebrow={t("menu_eyebrow")} title={t("dm_title")} description={t("dm_intro")} />
         <Reveal>
-          <PendingPanel icon={<BookIcon className="size-7" />} title={t("menu_page_panel_title")} body={t("menu_page_panel_body")} />
+          <DigitalMenu />
         </Reveal>
-        {/*
-          Estructura lista para el menú real (MenuSection / MenuItem).
-          Al recibir el contenido confirmado, construir aquí las categorías
-          reales con precios — no antes.
-        */}
       </Section>
 
       <Section tone="base">
