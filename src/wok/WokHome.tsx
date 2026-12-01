@@ -155,8 +155,29 @@ export default function WokHome() {
         </div>
       </Section>
 
+      {/* VIDEO */}
+      <Section id="sucursal" tone="base">
+        <SectionHead center eyebrow={t("w_tour_eyebrow")} title={t("w_tour_title")} description={t("w_tour_body")} />
+        <Reveal variant="zoom" className="mx-auto max-w-[1040px]">
+          <div className="overflow-hidden rounded-[32px] border border-line-base bg-black shadow-card">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/assets/video/wok-express-chapala-poster.jpg"
+              width={1280}
+              height={720}
+              aria-label={t("w_tour_aria")}
+              className="block aspect-video w-full bg-black object-cover"
+            >
+              <source src="/assets/video/wok-express-chapala.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </Reveal>
+      </Section>
+
       {/* MENÚ */}
-      <Section id="menu" tone="base">
+      <Section id="menu" tone="alt">
         <SectionHead eyebrow={t("w_menu_eyebrow")} title={t("w_menu_title")} />
         <Reveal variant="zoom">
           <div className="card-lift grid grid-cols-1 items-start gap-6 rounded-[32px] border border-gold/30 bg-base-raised p-8 sm:grid-cols-[auto_1fr] sm:p-10">
