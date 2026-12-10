@@ -5,7 +5,6 @@ import { absoluteUrl } from "../config/site";
 import { Hero } from "../components/home/Hero";
 import { Marquee } from "../components/home/Marquee";
 import { About } from "../components/home/About";
-import { Tour } from "../components/home/Tour";
 import { Mood } from "../components/home/Mood";
 import { Steps } from "../components/home/Steps";
 import { MenuPreview } from "../components/home/MenuPreview";
@@ -53,7 +52,6 @@ export default function Home() {
       <Hero />
       <Marquee />
       <About />
-      <Tour />
       <Mood />
       <Steps />
       <MenuPreview />

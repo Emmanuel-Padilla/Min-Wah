@@ -1,3 +1,4 @@
+import { photos, photoUrl, photoSrcSet } from "../../data/photos";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { business } from "../../data/business";
 import { useI18n } from "../../i18n/I18nContext";
@@ -96,12 +97,12 @@ export function Hero() {
 
           <motion.figure style={{ y: yA }} className="relative min-h-[240px] overflow-hidden rounded-[999px_999px_32px_32px] border border-band-line shadow-[0_24px_48px_-18px_rgba(0,0,0,0.6)] photo-overlay-strong lg:min-h-[360px]">
             <img
-              src="/assets/images/opt/hero-wok-fire-1800.jpg"
-              srcSet="/assets/images/opt/hero-wok-fire-900.jpg 900w, /assets/images/opt/hero-wok-fire-1800.jpg 1800w"
+              src={photoUrl(photos.chowMein)}
+              srcSet={photoSrcSet(photos.chowMein)}
               sizes="(max-width: 1024px) 45vw, 30vw"
-              alt="Wok sobre fuego directo — imagen ilustrativa del estilo de cocina"
-              width={900}
-              height={1200}
+              alt={photos.chowMein.alt}
+              width={photos.chowMein.w}
+              height={photos.chowMein.h}
               fetchPriority="high"
               className="size-full object-cover transition-transform duration-700 hover:scale-105"
             />
@@ -112,12 +113,12 @@ export function Hero() {
 
           <motion.figure style={{ y: yB }} className="relative min-h-[112px] overflow-hidden rounded-[32px_32px_999px_999px] border border-band-line shadow-[0_24px_48px_-18px_rgba(0,0,0,0.6)] photo-overlay-strong lg:min-h-[360px]">
             <img
-              src="/assets/images/opt/gallery-takeout-night-1800.jpg"
-              srcSet="/assets/images/opt/gallery-takeout-night-900.jpg 900w, /assets/images/opt/gallery-takeout-night-1800.jpg 1800w"
+              src={photoUrl(photos.rollosWontons)}
+              srcSet={photoSrcSet(photos.rollosWontons)}
               sizes="(max-width: 1024px) 35vw, 22vw"
-              alt="Comida china para llevar — imagen ilustrativa"
-              width={900}
-              height={1350}
+              alt={photos.rollosWontons.alt}
+              width={photos.rollosWontons.w}
+              height={photos.rollosWontons.h}
               className="size-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </motion.figure>
