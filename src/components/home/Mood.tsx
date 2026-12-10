@@ -1,3 +1,4 @@
+import { photos, photoUrl, photoSrcSet } from "../../data/photos";
 import { useI18n } from "../../i18n/I18nContext";
 import { Reveal } from "../Reveal";
 import { Section, Eyebrow } from "../Section";
@@ -21,12 +22,12 @@ export function Mood() {
         <div className="order-1 grid grid-cols-2 items-stretch gap-4 lg:order-2">
           <figure className="relative aspect-[4/5] overflow-hidden rounded-[32px] border border-line-pop shadow-card photo-overlay">
             <img
-              src="/assets/images/opt/mood-flaming-wok-1800.jpg"
-              srcSet="/assets/images/opt/mood-flaming-wok-900.jpg 900w, /assets/images/opt/mood-flaming-wok-1800.jpg 1800w"
+              src={photoUrl(photos.costillasPalillos)}
+              srcSet={photoSrcSet(photos.costillasPalillos)}
               sizes="(max-width: 860px) 60vw, 26vw"
-              alt="Wok con flama alta durante la cocción — imagen ilustrativa"
-              width={1200}
-              height={1500}
+              alt={photos.costillasPalillos.alt}
+              width={photos.costillasPalillos.w}
+              height={photos.costillasPalillos.h}
               loading="lazy"
               className="size-full object-cover transition-transform duration-700 hover:scale-105"
             />
@@ -36,12 +37,12 @@ export function Mood() {
           </figure>
           <figure className="relative aspect-[3/4] self-end overflow-hidden rounded-[32px] border border-line-pop shadow-card photo-overlay">
             <img
-              src="/assets/images/opt/mood-fried-rice-toss-1800.jpg"
-              srcSet="/assets/images/opt/mood-fried-rice-toss-900.jpg 900w, /assets/images/opt/mood-fried-rice-toss-1800.jpg 1800w"
+              src={photoUrl(photos.gyozaSalsa)}
+              srcSet={photoSrcSet(photos.gyozaSalsa)}
               sizes="(max-width: 860px) 60vw, 22vw"
-              alt="Cocinero salteando arroz al wok — imagen ilustrativa"
-              width={1200}
-              height={1600}
+              alt={photos.gyozaSalsa.alt}
+              width={photos.gyozaSalsa.w}
+              height={photos.gyozaSalsa.h}
               loading="lazy"
               className="size-full object-cover transition-transform duration-700 hover:scale-105"
             />

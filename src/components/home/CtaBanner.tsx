@@ -1,3 +1,4 @@
+import { photos, photoUrl, photoSrcSet } from "../../data/photos";
 import { business } from "../../data/business";
 import { useI18n } from "../../i18n/I18nContext";
 import { Btn } from "../Button";
@@ -9,8 +10,8 @@ export function CtaBanner() {
     <section className="relative isolate overflow-hidden bg-band text-band-fg">
       <div className="absolute inset-0 -z-20">
         <img
-          src="/assets/images/opt/cta-flames-1800.jpg"
-          srcSet="/assets/images/opt/cta-flames-900.jpg 900w, /assets/images/opt/cta-flames-1800.jpg 1800w"
+          src={photoUrl(photos.mesaPlatillos)}
+          srcSet={photoSrcSet(photos.mesaPlatillos)}
           sizes="100vw"
           alt=""
           loading="lazy"

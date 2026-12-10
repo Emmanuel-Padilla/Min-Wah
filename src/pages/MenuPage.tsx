@@ -8,6 +8,7 @@ import { Reveal } from "../components/Reveal";
 import { Section, SectionHead } from "../components/Section";
 import { Btn } from "../components/Button";
 import { FlameIcon } from "../components/icons";
+import { photos, photoUrl, photoSrcSet } from "../data/photos";
 import type { TranslationKey } from "../i18n/translations";
 
 const categories: { title: TranslationKey; desc: TranslationKey }[] = [
@@ -17,11 +18,7 @@ const categories: { title: TranslationKey; desc: TranslationKey }[] = [
   { title: "menu_cat_4", desc: "menu_cat_4_desc" },
 ];
 
-const galleryPreview = [
-  { src: "mood-flaming-wok", alt: "Wok con flama alta — imagen ilustrativa" },
-  { src: "gallery-fried-rice", alt: "Arroz salteado en sartén caliente — imagen ilustrativa" },
-  { src: "gallery-takeout-boxes", alt: "Cajas de comida para llevar — imagen ilustrativa" },
-];
+const galleryPreview = [photos.agridulceSalsa, photos.costillasGyozas, photos.polloNuezSopa];
 
 export default function MenuPage() {
   const { t } = useI18n();
@@ -87,10 +84,10 @@ export default function MenuPage() {
         <SectionHead eyebrow={t("gallery_eyebrow")} title={t("gallery_title")} description={t("gallery_note")} />
         <Reveal className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {galleryPreview.map((img) => (
-            <figure key={img.src} className="relative aspect-square overflow-hidden rounded-[24px] border border-line-base photo-overlay">
+            <figure key={img.name} className="relative aspect-square overflow-hidden rounded-[24px] border border-line-base photo-overlay">
               <img
-                src={`/assets/images/opt/${img.src}-1800.jpg`}
-                srcSet={`/assets/images/opt/${img.src}-900.jpg 900w, /assets/images/opt/${img.src}-1800.jpg 1800w`}
+                src={photoUrl(img)}
+                srcSet={photoSrcSet(img)}
                 sizes="(max-width: 860px) 90vw, 30vw"
                 alt={img.alt}
                 loading="lazy"

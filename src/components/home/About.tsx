@@ -1,3 +1,4 @@
+import { photos, photoUrl, photoSrcSet } from "../../data/photos";
 import { useI18n } from "../../i18n/I18nContext";
 import { Reveal } from "../Reveal";
 import { Section, Eyebrow } from "../Section";
@@ -11,14 +12,14 @@ export function About() {
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal variant="left" className="relative">
           <span className="absolute -top-[10%] -right-[10%] -z-10 size-[46%] rounded-full border-2 border-gold/35" />
-          <figure className="relative aspect-video overflow-hidden rounded-[32px] border border-line-base shadow-card photo-overlay">
+          <figure className="relative aspect-[3/2] overflow-hidden rounded-[32px] border border-line-base shadow-card photo-overlay">
             <img
-              src="/assets/images/opt/about-kitchen-1800.jpg"
-              srcSet="/assets/images/opt/about-kitchen-900.jpg 900w, /assets/images/opt/about-kitchen-1800.jpg 1800w"
+              src={photoUrl(photos.muralMesera)}
+              srcSet={photoSrcSet(photos.muralMesera)}
               sizes="(max-width: 900px) 92vw, 46vw"
-              alt="Cocina con wok al fuego — imagen ilustrativa"
-              width={1800}
-              height={1200}
+              alt={photos.muralMesera.alt}
+              width={photos.muralMesera.w}
+              height={photos.muralMesera.h}
               loading="lazy"
               className="size-full object-cover transition-transform duration-700 hover:scale-105"
             />
